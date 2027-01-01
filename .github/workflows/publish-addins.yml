@@ -1,0 +1,53 @@
+name: Publish add-in store
+
+on:
+  pull_request:
+  push:
+    branches: [master]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - uses: actions/checkout@v6
+        with:
+          repository: SuessLabs/Lite.Addins
+          ref: 1dd414c074952582d8099813698db8d169184754
+          path: vendor/Lite.Addins
+          persist-credentials: false
+      - uses: actions/setup-dotnet@v5
+        with:
+          dotnet-version: 10.0.x
+      - name: Test and build feeds
+        run: |
+          dotnet build addins/tools/RepositoryBuilder -p:TargetFrameworks=net10.0 -c Release
+          builder=addins/tools/RepositoryBuilder/bin/Release/net10.0/RepositoryBuilder.dll
+          dotnet "$builder" --self-test
+          dotnet "$builder" addins/registry _site
+      - uses: actions/upload-pages-artifact@v4
+        if: github.event_name != 'pull_request' && github.ref == 'refs/heads/master'
+        with:
+          path: _site
+
+  deploy:
+    needs: build
+    if: github.event_name != 'pull_request' && github.ref == 'refs/heads/master'
+    runs-on: ubuntu-latest
+    concurrency: pages
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.publish.outputs.page_url }}
+    steps:
+      - uses: actions/deploy-pages@v4
+        id: publish

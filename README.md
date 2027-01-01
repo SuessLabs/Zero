@@ -9,6 +9,10 @@ Zero is a toolchain for writing, building, and debugging low-level programs in Z
 | Zero IDE | Editing, building, running, and debugging ZASM in a graphical interface. The Windows setup includes the compiler. | [Zero IDE releases](https://github.com/SuessLabs/Zero.Ide/releases) |
 | ZeroCompiler | Compiling and running ZASM from a terminal or build script with the standalone Zero CLI. | [ZeroCompiler releases](https://github.com/SuessLabs/ZeroCompiler/releases) |
 
+## Zero IDE add-ins
+
+[Browse the add-in store](https://suesslabs.github.io/Zero/) or [submit a package](addins/README.md).
+
 ## Getting Started
 
 ### Use Zero IDE

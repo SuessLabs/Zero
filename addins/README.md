@@ -1,0 +1,39 @@
+# Zero IDE add-in store
+
+[Browse the feeds](https://suesslabs.github.io/Zero/) or copy the [Stable feed URL](https://suesslabs.github.io/Zero/Stable/win64/1.0/main.mrep) into Extension Repository Manager.
+
+## Publishing plan
+
+1. Keep one JSON array per IDE compatibility version in [registry](registry). Use the root add-in version from `Zero.Ide.addin.xml`, independent of the IDE release and package versions. Add `1.1.json` containing `[]` to open the next revision and retain `1.0.json` for older clients.
+2. Validate registrations on pull requests. The builder downloads public GitHub release assets, checks SHA-256 and package identity, and checks declared Zero.Ide dependencies against the feed version. Maintainers should review the publisher, code and binary provenance before merging. A matching hash alone cannot establish trust.
+3. On master, GitHub Actions rebuilds the full site from scratch and publishes it to Pages. Each `{channel}/win64/{compatibility}/` has an independent Lite.Addins `main.mrep`. Nonempty feeds also have `root.mrep`, packages and any support files. A build failure leaves the previous deployment in place.
+
+## Submit a package
+
+Upload the Lite.Addins `.mpack` to a public GitHub release with a simple tag and filename. Run `Get-FileHash .\Example.mpack -Algorithm SHA256`. Append a registration like this to the appropriate array, replacing the sample values.
+
+```json
+{
+  "id": "Example",
+  "version": "2.0",
+  "channel": "Stable",
+  "platform": "win64",
+  "packageUrl": "https://github.com/example/demo/releases/download/v2/Example.mpack",
+  "sha256": "0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef"
+}
+```
+
+Use the full add-in ID without its version. Choose Stable, Beta or Alpha. Use a separate registration for each intended channel and compatibility version. Keep referenced assets available for future builds. Open a pull request with the source and release links.
+
+## Local verification
+
+From the repository root with .NET 10 installed, run these commands in a fresh checkout.
+
+```powershell
+git clone https://github.com/SuessLabs/Lite.Addins.git vendor/Lite.Addins
+git -C vendor/Lite.Addins checkout 1dd414c074952582d8099813698db8d169184754
+dotnet run --project addins/tools/RepositoryBuilder -p:TargetFrameworks=net10.0 -- --self-test
+dotnet run --project addins/tools/RepositoryBuilder -p:TargetFrameworks=net10.0 -- addins/registry _site
+```
+
+Use a new output directory on each run. To republish, run **Publish add-in store** on master. To roll back, revert the affected registration through a pull request.
