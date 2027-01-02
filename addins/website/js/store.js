@@ -51,6 +51,11 @@ function renderPackages(selected) {
         element('small', metadata.join(' · ')),
         element('p', pkg.description),
         link(pkg.downloadUrl, 'Download v' + pkg.version + ' (.mpack)'));
+      if (pkg.sha256) {
+        const details = element('details', '');
+        details.append(element('summary', 'SHA-256 checksum'), element('code', pkg.sha256));
+        article.append(details);
+      }
       packages.append(article);
     }
   }

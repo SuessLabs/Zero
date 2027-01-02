@@ -64,6 +64,8 @@ button:hover { background: #edf4ff; }
 .feed, article { overflow-wrap: anywhere; }
 article p { margin: .4rem 0; }
 article a { display: inline-block; margin-top: .7rem; }
+article details { margin-top: .6rem; font-size: .9rem; }
+article summary { cursor: pointer; }
 footer { margin: 2.75rem auto; padding-top: 1rem; border-top: 1px solid #dbe2ef; font-size: .9rem; }
 @media (max-width: 720px) {
   svg { display: none; }
