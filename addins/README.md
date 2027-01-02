@@ -1,14 +1,23 @@
-# Zero IDE add-in store
+# Zero IDE Add-in Store
 
 [Browse the feeds](https://suesslabs.github.io/Zero/) or copy the [Stable feed URL](https://suesslabs.github.io/Zero/Stable/win64/1.0/main.mrep) into Extension Repository Manager.
 
-## Publishing plan
+## Rules for Publishing
+
+1. Plugin _**MUST**_ be Open Source - _for early validation_
+2. Must have an Issue created describing it, followed by a Pull Request
+   * Issue includes: Title, Description, Author Name(s) / Company Name, Category Name, Link to Source Code on GitHub, Copyright info
+   * If another Add-in exists for the same purpose, attempt to help make the existing one better.
+3. Approved by Zero IDE authors.
+   * Zero IDE's authors can reject an add-in at any time without notice.
+
+## Publishing Plan
 
 1. Keep one JSON array per IDE compatibility version in [registry](registry). Use the root add-in version from `Zero.Ide.addin.xml`, independent of the IDE release and package versions. Add `1.1.json` containing `[]` to open the next revision and retain `1.0.json` for older clients.
 2. Validate registrations on pull requests. The builder downloads public GitHub release assets, checks SHA-256 and package identity, and checks declared Zero.Ide dependencies against the feed version. Maintainers should review the publisher, code and binary provenance before merging. A matching hash alone cannot establish trust.
 3. On master, GitHub Actions rebuilds the full site from scratch and publishes it to Pages. Each `{channel}/win64/{compatibility}/` has an independent Lite.Addins `main.mrep`. Nonempty feeds also have `root.mrep`, packages and any support files. A build failure leaves the previous deployment in place.
 
-## Submit a package
+## Submit a Package
 
 Upload the Lite.Addins `.mpack` to a public GitHub release with a simple tag and filename. Run `Get-FileHash .\Example.mpack -Algorithm SHA256`. Append a registration like this to the appropriate array, replacing the sample values.
 
