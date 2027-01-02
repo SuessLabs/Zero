@@ -34,6 +34,12 @@ Upload the Lite.Addins `.mpack` to a public GitHub release with a simple tag and
 
 Use the full add-in ID without its version. Choose Stable, Beta or Alpha. Use a separate registration for each intended channel and compatibility version. Keep referenced assets available for future builds. Open a pull request with the source and release links.
 
+## Website maintenance
+
+Edit [index.html](website/index.html) for layout, [styles.css](website/css/styles.css) for appearance and [store.js](website/js/store.js) for catalog browsing. GitHub Actions copies the contents of [website](website) into the published site after the builder finishes. Keep generated files out of this folder.
+
+The builder writes [catalog.json](https://suesslabs.github.io/Zero/catalog.json) at the site root. Its `feeds` array includes every channel, platform and compatibility combination, even when `packages` is empty. Feed `url` and package `downloadUrl` paths are relative to the site root. Package names, authors, descriptions and categories come from the verified package headers.
+
 ## Local verification
 
 From the repository root with .NET 10 installed, run these commands in a fresh checkout.
@@ -43,6 +49,10 @@ git clone https://github.com/SuessLabs/Lite.Addins.git vendor/Lite.Addins
 git -C vendor/Lite.Addins checkout 1dd414c074952582d8099813698db8d169184754
 dotnet run --project addins/tools/RepositoryBuilder -p:TargetFrameworks=net10.0 -- --self-test
 dotnet run --project addins/tools/RepositoryBuilder -p:TargetFrameworks=net10.0 -- addins/registry _site
+Copy-Item addins/website/* _site -Recurse -Force
+python -m http.server 8000 --bind 127.0.0.1 --directory _site
 ```
 
-Use a new output directory on each run. To republish, run **Publish add-in store** on master. To roll back, revert the affected registration through a pull request.
+Open [the preview](http://127.0.0.1:8000/) in your browser. The preview command uses Python 3. For website edits alone, repeat the copy command in another terminal and refresh the page. Use a fresh output directory for each catalog build.
+
+To republish, run **Publish add-in store** on master. To roll back, revert the affected registration through a pull request.

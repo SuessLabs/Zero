@@ -32,6 +32,11 @@ jobs:
           builder=addins/tools/RepositoryBuilder/bin/Release/net10.0/RepositoryBuilder.dll
           dotnet "$builder" --self-test
           dotnet "$builder" addins/registry _site
+      - name: Assemble store website
+        run: |
+          node --check addins/website/js/store.js
+          cp -R addins/website/. _site/
+          test -s _site/index.html && test -s _site/css/styles.css
       - uses: actions/upload-pages-artifact@v4
         if: github.event_name != 'pull_request' && github.ref == 'refs/heads/master'
         with:

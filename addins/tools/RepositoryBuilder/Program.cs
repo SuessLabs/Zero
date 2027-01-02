@@ -35,7 +35,7 @@ internal partial class Program
       AllowDuplicateProperties = false
     };
     var setup = new SetupService();
-    var links = new List<string>();
+    var feeds = new List<Feed>();
     foreach (var file in Directory.GetFiles(args[0], "*.json").Order())
     {
       var compatibility = Path.GetFileNameWithoutExtension(file);
@@ -58,6 +58,7 @@ internal partial class Program
       {
         var path = $"{channel}/win64/{compatibility}";
         var folder = Directory.CreateDirectory(Path.Combine(output, path)).FullName;
+        var packages = new List<CatalogPackage>();
         var names = new HashSet<string>(StringComparer.OrdinalIgnoreCase);
         foreach (var entry in entries.Where(e => e.Channel == channel))
         {
@@ -73,29 +74,28 @@ internal partial class Program
           foreach (var dependency in header.Dependencies.OfType<AddinDependency>())
             if (Addin.GetFullId(header.Namespace, dependency.AddinId, null) == "Zero.Ide")
               Require(dependency.Version == compatibility, $"Wrong IDE version for {name}");
+          packages.Add(new(entry.Id, header.Name, entry.Version, header.Author, header.Description,
+            header.Category, $"{path}/{name}", entry.Sha256));
         }
 
         setup.BuildRepository(new ConsoleProgressStatus(0), folder);
         // Keep the generated package descriptions out of HTML on the Pages origin.
         File.Delete(Path.Combine(folder, "index.html"));
-        links.Add($"<li><a href=\"{path}/main.mrep\">{path}</a> ({names.Count} packages)</li>");
+        feeds.Add(new(channel, "win64", compatibility, $"{path}/main.mrep", packages));
       }
     }
 
-    Require(links.Count > 0, "No compatibility versions registered");
-    File.WriteAllText(Path.Combine(output, "index.html"), $$"""
-      <!doctype html>
-      <html lang="en"><meta charset="utf-8">
-      <meta name="viewport" content="width=device-width, initial-scale=1">
-      <title>Zero IDE Add-in Store</title>
-      <style>body{font:18px/1.6 system-ui;max-width:42rem;margin:8vh auto;padding:0 1rem}</style>
-      <h1>Zero IDE Add-in Store</h1>
-      <p>Copy the feed link for your channel, platform and IDE compatibility version into the IDE’s Extension Repository Manager.</p>
-      <ul>{{string.Join(Environment.NewLine, links)}}</ul>
-      <a href="https://github.com/SuessLabs/Zero/tree/master/addins">Submit an add-in</a>
-      </html>
-      """);
+    Require(feeds.Count > 0, "No compatibility versions registered");
+    var catalog = JsonSerializer.Serialize(new { feeds }, new JsonSerializerOptions(JsonSerializerDefaults.Web)
+    {
+      WriteIndented = true
+    });
+    await File.WriteAllTextAsync(Path.Combine(output, "catalog.json"), catalog);
   }
+
+  record Feed(string Channel, string Platform, string Compatibility, string Url, List<CatalogPackage> Packages);
+  record CatalogPackage(string Id, string Name, string Version, string Author, string Description,
+    string Category, string DownloadUrl, string Sha256);
 
   static void Require(bool condition, string detail)
   {

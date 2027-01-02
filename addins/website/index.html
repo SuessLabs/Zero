@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Zero IDE Add-in Store</title>
+  <link rel="stylesheet" href="css/styles.css">
+  <script defer src="js/store.js"></script>
+</head>
+<body>
+  <header>
+    <nav>
+      <a class="brand" href="https://github.com/SuessLabs/Zero"><span>Ø</span> Zero IDE</a>
+      <a href="https://github.com/SuessLabs/Zero/tree/master/addins#submit-a-package">Submit an add-in ↗</a>
+    </nav>
+    <div class="hero">
+      <div>
+        <h1>Add-in Store</h1>
+        <p>Browse packages and connect Zero IDE to a release channel.</p>
+      </div>
+      <svg viewBox="0 0 280 160" aria-hidden="true">
+        <defs>
+          <g id="block" stroke="#111e36" stroke-width="2" stroke-linejoin="round">
+            <path d="M0 0 42 22 42 68 0 46Z" fill="currentColor"/>
+            <path d="M42 22 84 0 84 46 42 68Z" fill="currentColor" filter="brightness(.72)"/>
+            <path d="M0 0 42 -22 84 0 42 22Z" fill="currentColor" filter="brightness(1.3)"/>
+          </g>
+        </defs>
+        <g fill="none" stroke="#7290bf" stroke-dasharray="4 5">
+          <path d="M0 50 182 145 277 96M5 105 172 18 278 73M60 146 270 36"/>
+        </g>
+        <use href="#block" x="61" y="58" color="#617fea"/>
+        <use href="#block" x="152" y="58" color="#4561c1"/>
+        <use href="#block" x="106" y="82" color="#7194fa"/>
+        <use href="#block" x="106" y="23" color="#40cba9"/>
+      </svg>
+    </div>
+  </header>
+  <main>
+    <noscript>Enable JavaScript to browse packages or open the <a href="catalog.json">catalog</a>.</noscript>
+    <p id="status" role="status">Loading catalog…</p>
+    <section id="store" hidden>
+      <div class="heading">
+        <h2>Repository feeds</h2>
+        <label>IDE compatibility <select id="compatibility"></select></label>
+      </div>
+      <p>Copy a feed URL into the IDE’s Extension Repository Manager.</p>
+      <div id="feeds"></div>
+      <div class="heading">
+        <h2>Packages</h2>
+        <input type="search" id="search" aria-label="Search packages" placeholder="Search packages…">
+      </div>
+      <div id="packages" aria-live="polite"></div>
+    </section>
+  </main>
+  <footer>
+    <a href="catalog.json">Catalog JSON</a>
+    <a href="https://github.com/SuessLabs/Zero">GitHub ↗</a>
+  </footer>
+</body>
+</html>

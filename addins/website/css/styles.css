@@ -1,0 +1,76 @@
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  color: #142542;
+  background: #f6f8fc;
+  font: 16px/1.5 system-ui, sans-serif;
+}
+a { color: #2454b9; text-underline-offset: 3px; }
+a:not(:hover) { text-decoration: none; }
+header { background: #101e38; color: white; }
+header a { color: #ccdbff; }
+nav, .hero, main, footer { width: min(960px, 90%); margin: auto; }
+nav, .hero, .heading, .feed, footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+}
+nav { padding: 1rem 0; border-bottom: 1px solid #304160; font-size: .92rem; }
+.brand { color: white; font-weight: 700; font-size: 1.17rem; }
+.brand span { color: #59e8c2; margin-right: .4rem; font-size: 1.4rem; }
+.hero { padding: 1.4rem 0 2rem; }
+svg { width: 28%; }
+h1, h2, h3, p { margin: 0; }
+h1 { font-size: clamp(2.4rem, 6vw, 4rem); letter-spacing: -.055em; }
+.hero p { color: #b9caeb; }
+h2 { font-size: 1.4rem; letter-spacing: -.035em; }
+.heading { margin: 2.3rem 0 .5rem; flex-wrap: wrap; }
+main p, label, footer, small { color: #50617a; }
+button, input, select {
+  font: inherit;
+  font-size: .92rem;
+  padding: .52rem .8rem;
+  max-width: 100%;
+  background: white;
+  border: 1px solid #c6d2e5;
+  border-radius: .45rem;
+  color: #193868;
+}
+select { margin-left: .4rem; }
+button, select { cursor: pointer; }
+button:hover { background: #edf4ff; }
+#feeds, #packages {
+  margin-top: 1rem;
+  background: white;
+  border: 1px solid #dbe2ef;
+  border-radius: .8rem;
+}
+.feed, article, #packages > p { padding: 1.15rem 1.35rem; }
+.feed + .feed, article + article { border-top: 1px solid #e3e9f3; }
+.feed strong { width: 6rem; }
+.feed strong::before {
+  display: inline-block;
+  content: "";
+  background: #15a580;
+  width: .55rem;
+  height: .55rem;
+  border-radius: 50%;
+  margin-right: .65rem;
+}
+.feed[data-channel="Beta"] strong::before { background: #4979ee; }
+.feed[data-channel="Alpha"] strong::before { background: #955eda; }
+.feed a { flex: 1; font: .89rem/1.6 monospace; }
+.feed, article { overflow-wrap: anywhere; }
+article p { margin: .4rem 0; }
+article a { display: inline-block; margin-top: .7rem; }
+footer { margin: 2.75rem auto; padding-top: 1rem; border-top: 1px solid #dbe2ef; font-size: .9rem; }
+@media (max-width: 720px) {
+  svg { display: none; }
+  .feed { flex-wrap: wrap; gap: .55rem; padding: 1rem; }
+  .feed a { order: 1; flex-basis: 100%; }
+  .feed strong { width: auto; }
+  .feed small { margin-right: auto; }
+  .heading { gap: .65rem; }
+  input { width: 100%; }
+}
