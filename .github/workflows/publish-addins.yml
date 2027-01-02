@@ -37,6 +37,10 @@ jobs:
           node --check addins/website/js/store.js
           cp -R addins/website/. _site/
           test -s _site/index.html && test -s _site/css/styles.css
+          if find _site -type f -iname '*.mpack' -print -quit | grep -q .; then
+            echo "The Pages deployment must not contain package archives."
+            exit 1
+          fi
       - uses: actions/upload-pages-artifact@v4
         if: github.event_name != 'pull_request' && github.ref == 'refs/heads/master'
         with:
